@@ -1,3 +1,7 @@
+[global]
+# Vercel stores packages in an unusual folder, which makes Streamlit think it is in development mode.
+developmentMode = false
+
 [server]
 enableStaticServing = true
 
