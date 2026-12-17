@@ -1,0 +1,6 @@
+tests/
+scripts/
+data/CFC_ACTIVE.pdf
+run_windows.bat
+.env*
+.git
