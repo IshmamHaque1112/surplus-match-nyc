@@ -169,3 +169,11 @@ def test_every_tool_call_gets_one_answer(world):
             if ids:
                 assert ids == {r["tool_use_id"] for r in s.messages[i + 1]["content"]}
     assert [m["role"] for m in s.messages] == ["user", "assistant"] * (len(s.messages) // 2)
+
+
+def test_reason_is_shown_before_approval(world):
+    s = session(world, [use("find_pantries", **FACTS)],
+                [use("send_offer", 2, site_id="FB5139", reason="Closest, with the highest need.", message="Hi")])
+    s.say(TEXT)
+    assert s.status == "needs_approval" and not s.offers
+    assert s.events[-1] == {"kind": "agent", "text": "Closest, with the highest need."}

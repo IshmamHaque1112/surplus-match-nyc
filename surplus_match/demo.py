@@ -65,11 +65,11 @@ class DemoBrain:
         hh, mm = map(int, f["deadline"].split(":"))
         due = f"{hh % 12 or 12}:{mm:02d} {'PM' if hh >= 12 else 'AM'}"
         cold = "It needs refrigeration" if f["needs_refrigeration"] else "It doesn't need refrigeration"
-        msg = (f"Hello! We have {f['pounds']} lbs of {f['food']} to donate today. {cold}, and it has to be "
-               f"delivered by {due}. Could you take it? Thank you!")
+        msg = (f"Hello! We have {f['pounds']} lbs of {f['food']} to donate today. {cold}, and it has to "
+               f"arrive by {due}. Could you take it? Thank you!")
         why = (f"{lead_in}{site['name']} is {site['distance_miles']:.1f} miles away, and its neighborhood has a "
                f"need score of {site['need_score']:.1f} out of 10.")
-        return [self._say(why), self._use("send_offer", site_id=site["site_id"], message=msg)]
+        return [self._use("send_offer", site_id=site["site_id"], reason=why, message=msg)]
 
     def _next(self, messages):
         last = messages[-1]["content"]
