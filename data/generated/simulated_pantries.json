@@ -1,0 +1,562 @@
+{
+  "FB5014": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5016": {
+    "has_refrigeration": false,
+    "capacity_lbs": 200,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5022": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5032": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5038": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5049": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5053": {
+    "has_refrigeration": false,
+    "capacity_lbs": 200,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5054": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5058": {
+    "has_refrigeration": false,
+    "capacity_lbs": 300,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5064": {
+    "has_refrigeration": false,
+    "capacity_lbs": 100,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5070": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5092": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5112": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5114": {
+    "has_refrigeration": true,
+    "capacity_lbs": 120,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5133": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "18:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5137": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5138": {
+    "has_refrigeration": true,
+    "capacity_lbs": 150,
+    "accepts_until": "18:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5139": {
+    "has_refrigeration": true,
+    "capacity_lbs": 150,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "Our fridge is full tonight"
+  },
+  "FB5148": {
+    "has_refrigeration": true,
+    "capacity_lbs": 120,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5152": {
+    "has_refrigeration": true,
+    "capacity_lbs": 150,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5161": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5163": {
+    "has_refrigeration": false,
+    "capacity_lbs": 150,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5166": {
+    "has_refrigeration": true,
+    "capacity_lbs": 80,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5171": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5174": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5180": {
+    "has_refrigeration": false,
+    "capacity_lbs": 150,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5193": {
+    "has_refrigeration": false,
+    "capacity_lbs": 80,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5222": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5232": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5269": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5285": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5297": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5315": {
+    "has_refrigeration": false,
+    "capacity_lbs": 300,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5328": {
+    "has_refrigeration": false,
+    "capacity_lbs": 200,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5354": {
+    "has_refrigeration": false,
+    "capacity_lbs": 200,
+    "accepts_until": "18:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5391": {
+    "has_refrigeration": false,
+    "capacity_lbs": 300,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5397": {
+    "has_refrigeration": true,
+    "capacity_lbs": 80,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5414": {
+    "has_refrigeration": false,
+    "capacity_lbs": 100,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5429": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5434": {
+    "has_refrigeration": false,
+    "capacity_lbs": 150,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5435": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5438": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5439": {
+    "has_refrigeration": false,
+    "capacity_lbs": 150,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5441": {
+    "has_refrigeration": false,
+    "capacity_lbs": 80,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5443": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5454": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5458": {
+    "has_refrigeration": true,
+    "capacity_lbs": 80,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5462": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5472": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5481": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "18:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5491": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5492": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5506": {
+    "has_refrigeration": true,
+    "capacity_lbs": 150,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5511": {
+    "has_refrigeration": true,
+    "capacity_lbs": 120,
+    "accepts_until": "20:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5512": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5515": {
+    "has_refrigeration": false,
+    "capacity_lbs": 80,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5519": {
+    "has_refrigeration": true,
+    "capacity_lbs": 150,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5521": {
+    "has_refrigeration": true,
+    "capacity_lbs": 500,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5525": {
+    "has_refrigeration": false,
+    "capacity_lbs": 500,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5527": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5532": {
+    "has_refrigeration": false,
+    "capacity_lbs": 200,
+    "accepts_until": "19:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5536": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5543": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5547": {
+    "has_refrigeration": false,
+    "capacity_lbs": 80,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "Our storage room is full"
+  },
+  "FB5582": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5585": {
+    "has_refrigeration": true,
+    "capacity_lbs": 100,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5589": {
+    "has_refrigeration": false,
+    "capacity_lbs": 500,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5600": {
+    "has_refrigeration": true,
+    "capacity_lbs": 50,
+    "accepts_until": "18:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5602": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "21:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5609": {
+    "has_refrigeration": false,
+    "capacity_lbs": 100,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5610": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5612": {
+    "has_refrigeration": true,
+    "capacity_lbs": 80,
+    "accepts_until": "21:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5617": {
+    "has_refrigeration": false,
+    "capacity_lbs": 50,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5762": {
+    "has_refrigeration": false,
+    "capacity_lbs": 100,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "We already have plenty of this item"
+  },
+  "FB5765": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "20:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5770": {
+    "has_refrigeration": true,
+    "capacity_lbs": 300,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5774": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5782": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "17:00",
+    "reply": "accept",
+    "decline_reason": ""
+  },
+  "FB5822": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "17:00",
+    "reply": "decline",
+    "decline_reason": "We are short on volunteers today"
+  },
+  "FB5823": {
+    "has_refrigeration": true,
+    "capacity_lbs": 200,
+    "accepts_until": "19:00",
+    "reply": "accept",
+    "decline_reason": ""
+  }
+}
