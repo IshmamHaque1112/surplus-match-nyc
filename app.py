@@ -1,10 +1,12 @@
 """Surplus Match NYC. Run with:  streamlit run app.py"""
 from __future__ import annotations
 
+import hmac
 import math
 import os
 import re
 from datetime import datetime, time
+from time import sleep
 
 import pandas as pd
 import pydeck as pdk
@@ -25,6 +27,35 @@ GREEN, ORANGE, BLUE, GREY, RED = [31, 107, 74], [201, 98, 22], [38, 98, 168], [1
 MARKET_NOTE = "May be closed for the season"
 
 
+# Produce on mustard behind the page, canned food on green in the banner. All reading text sits
+# on solid cream so it stays easy to read. Artwork comes from scripts/make_art.py.
+STYLE = """<style>
+.stApp { background: #d9a425 url(app/static/background.webp) center top / 1100px fixed; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: 1380px; width: calc(100% - 64px); margin: 28px auto 48px; padding: 0 44px 32px;
+  background: #fffaf0; border-radius: 22px; overflow: clip; flex: 0 0 auto; height: auto; box-shadow: 0 14px 44px rgba(74, 48, 0, .38); }
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) { display: none; }
+.banner { margin: 0 -44px 10px; padding: 46px 44px 42px; min-height: 236px; display: flex;
+  flex-direction: column; justify-content: center;
+  background: linear-gradient(90deg, rgba(5,36,25,.94) 0%, rgba(5,36,25,.82) 38%, rgba(5,36,25,.12) 74%, rgba(5,36,25,0) 100%),
+              #123f2c url(app/static/banner.webp) right center / auto 108%; }
+.banner h1 { font-family: Lobster, "Brush Script MT", cursive; font-weight: 400; font-size: clamp(2.7rem, 5.4vw, 4.6rem);
+  line-height: 1.1; letter-spacing: .01em; color: #fff6dc; margin: 0; padding: 0; }
+.banner p { color: #f6ecd0; font-size: 1.28rem; max-width: 27rem; margin: .55rem 0 0; }
+.banner a, .banner [data-testid="stHeaderActionElements"] { display: none; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: #4c5646 !important; opacity: 1 !important; }
+[data-testid="stCaptionContainer"] { font-size: .95rem; }
+[data-testid="stChatMessage"] { background: #f5ecd4; padding-right: 1.4rem; }
+textarea::placeholder, input::placeholder { color: #5d6654 !important; opacity: 1 !important; }
+[data-testid="stTab"] p { font-size: 1.08rem; font-weight: 600; }
+@media (max-width: 760px) {
+  [data-testid="stMainBlockContainer"], .block-container { width: calc(100% - 16px); margin: 8px auto; padding: 0 18px 20px; }
+  .banner { margin: 0 -18px 8px; padding: 34px 18px; min-height: 190px;
+    background: linear-gradient(rgba(5,36,25,.8), rgba(5,36,25,.8)), url(app/static/banner.webp) center / cover; } }
+</style>"""
+
+
 @st.cache_resource(show_spinner="Loading pantry, store and market data...")
 def get_world():
     return load_world()
@@ -38,7 +69,11 @@ def get_client(key: str):
 
 world = get_world()
 API_KEY = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
-OFFLINE = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes") or not API_KEY
+FORCED_OFFLINE = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
+# On a public link, set DEMO_PASSCODE so only people with the code can use Claude credit.
+PASSCODE = os.getenv("DEMO_PASSCODE", "").strip()
+LOCKED = bool(API_KEY and not FORCED_OFFLINE and PASSCODE and not st.session_state.get("unlocked"))
+OFFLINE = FORCED_OFFLINE or not API_KEY or LOCKED
 today = datetime.now(NYC).date()
 
 
@@ -128,9 +163,9 @@ def show_events(ses: MatchSession):
     for e in ses.events:
         k = e["kind"]
         if k == "user":
-            st.chat_message("user").write(e["text"])
+            st.chat_message("user", avatar="🧺").write(e["text"])
         elif k == "agent":
-            st.chat_message("assistant").write(e["text"])
+            st.chat_message("assistant", avatar="🥫").write(e["text"])
         elif k == "search":
             st.caption("🔎 " + e["text"])
         elif k == "rule":
@@ -218,7 +253,7 @@ def show_results(ses: MatchSession):
         st.markdown("**Places to call first (unconfirmed)**")
         for x in ses.leads:
             with st.container(border=True):
-                st.markdown(f"**{nice(x['name'])}** · {x['phone'] or 'No phone listed'}")
+                st.markdown(f"**{nice(x['name'])}**  \n📞 {x['phone'] or 'No phone listed'}")
                 hours = f" · Public hours: {x['public_hours']}" if x["public_hours"] else ""
                 place = " (map position approximate)" if "approx" in x["distance_note"] else ""
                 st.caption(f"{nice(x['address'])} · {x['distance_miles']:.1f} miles{place}{hours} · Source: {x['source']}")
@@ -372,11 +407,22 @@ def find_food_tab():
 
 # ---------------------------------------------------------------- Page
 
-st.markdown("<style>.block-container{padding-top:2.5rem;padding-bottom:2rem}</style>", unsafe_allow_html=True)
-st.title("Surplus Match NYC")
-st.markdown("Finds a home for surplus food, starting where the need is greatest.")
-if OFFLINE:
-    why = "" if API_KEY else " No API key was found, so Claude is not being used."
+st.markdown(STYLE, unsafe_allow_html=True)
+st.markdown(f"""<header class="banner"><h1>Surplus Match NYC</h1>
+<p>Finds a home for surplus food, starting where the need is greatest.</p></header>""", unsafe_allow_html=True)
+if LOCKED:
+    st.info("**Scripted demo.** The samples work for everyone. Team members can switch to live Claude below.", icon="🔌")
+    with st.expander("Use live Claude"), st.form("unlock", border=False):
+        code = st.text_input("Team passcode", type="password")
+        if st.form_submit_button("Unlock"):
+            if hmac.compare_digest(code.strip().encode(), PASSCODE.encode()):
+                st.session_state.unlocked = True
+                st.session_state.pop("ses", None)
+                st.rerun()
+            sleep(1)  # slows down guessing
+            st.error("That passcode isn't right.")
+elif OFFLINE:
+    why = " Claude is not being used." if API_KEY else " No API key was found, so Claude is not being used."
     st.info(f"**Offline demo.** The samples run from a script.{why}", icon="🔌")
 for note in world.notes:
     st.warning(note)

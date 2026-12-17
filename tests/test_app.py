@@ -10,6 +10,7 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 @pytest.fixture
 def app(monkeypatch):
     monkeypatch.setenv("DEMO_MODE", "true")
+    monkeypatch.setenv("DEMO_PASSCODE", "")
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert not at.exception
     return at
@@ -58,3 +59,18 @@ def test_business_donor_and_food_filters(app):
     assert not app.exception and "EPA estimate" in text(app)
     next(c for c in app.checkbox if c.label.startswith("Only pantries")).check().run()
     assert not app.exception
+
+
+def test_passcode_protects_the_api_key(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "false")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("DEMO_PASSCODE", "pear-tree")
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert "Scripted demo" in text(at) and "AI model" not in text(at)
+    box = lambda: next(t for t in at.text_input if t.label == "Team passcode")
+    box().input("wrong")
+    click(at, "Unlock")
+    assert "isn't right" in text(at)
+    box().input("pear-tree")
+    click(at, "Unlock")
+    assert "Scripted demo" not in text(at) and "AI model" in text(at)

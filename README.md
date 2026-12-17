@@ -29,6 +29,24 @@ The blue "Offline demo" bar disappears when Claude is in use. Never commit `.env
 
 To go back to the offline demo, for example if the Wi-Fi fails, set `DEMO_MODE=true`.
 
+## Put it online
+
+This is a Streamlit app, so Streamlit Community Cloud is the simplest free host.
+
+1. Sign in at https://share.streamlit.io with GitHub and allow access to private repos.
+2. Create an app from this repo, branch `main`, main file `app.py`.
+3. In **Advanced settings**, paste this into **Secrets** with your own values:
+
+```
+ANTHROPIC_API_KEY = "your-key"
+CLAUDE_MODEL = "claude-sonnet-5-5"
+DEMO_PASSCODE = "a long code for your team"
+```
+
+4. Deploy, then make the app public in its sharing settings.
+
+Visitors get the scripted samples. Only people with the passcode can use live Claude, so strangers can't spend your credit.
+
 ## Main demo
 
 1. Choose **Main demo: first pantry says no**, then **Find a pantry**.
@@ -82,4 +100,4 @@ python -m pytest
 
 ## Credits
 
-U.S. EPA Excess Food Opportunities Map (use is limited to food recovery), NYC Open Data, NYC Community Food Connection, USDA SNAP Retailer Locator, Feed America (feedam.org, CC BY 4.0), U.S. Census geocoder, OpenStreetMap and CARTO map tiles.
+U.S. EPA Excess Food Opportunities Map (use is limited to food recovery), NYC Open Data, NYC Community Food Connection, USDA SNAP Retailer Locator, Feed America (feedam.org, CC BY 4.0), U.S. Census geocoder, OpenStreetMap and CARTO map tiles. Fonts: Lobster and Carlito (SIL Open Font License). The banner and background are original drawings made by `scripts/make_art.py`.

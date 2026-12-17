@@ -1,9 +1,41 @@
-[theme]
-base = "light"
-primaryColor = "#1F6B4A"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6F4"
-textColor = "#1B2A23"
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1F6B4A"
+backgroundColor = "#FFFAF0"
+secondaryBackgroundColor = "#F5ECD4"
+textColor = "#1F2B22"
+borderColor = "#DCCFA9"
+baseRadius = "10px"
+baseFontSize = 17
+font = "Calibri, Carlito, sans-serif"
+blueBackgroundColor = "#E4EEDB"
+blueTextColor = "#1D4A34"
+yellowBackgroundColor = "#FBE6AC"
+yellowTextColor = "#634400"
+greenBackgroundColor = "#D3EBCF"
+greenTextColor = "#14492D"
+
+# Calibri comes with Windows and Office. Carlito is a free lookalike for other computers.
+[[theme.fontFaces]]
+family = "Carlito"
+url = "app/static/carlito.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Carlito"
+url = "app/static/carlito-bold.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Lobster"
+url = "app/static/lobster.woff2"
+weight = 400
