@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -152,5 +153,10 @@ def write_log(entry: dict, path: Path = None) -> None:
         rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     except json.JSONDecodeError:
         rows = []
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rows + [entry], indent=2), encoding="utf-8")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(rows + [entry], indent=2), encoding="utf-8")
+    except OSError:  # online hosts such as Vercel don't allow saving files next to the app
+        tmp = Path(tempfile.gettempdir()) / "match_log.json"
+        if path != tmp:
+            write_log(entry, tmp)

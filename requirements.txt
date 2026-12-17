@@ -1,9 +1,6 @@
-streamlit>=1.50
+streamlit>=1.68
 pandas>=2.2
 pydeck>=0.9
 anthropic>=0.60
 python-dotenv>=1.0
 tzdata
-pdfplumber>=0.11
-requests>=2.31
-pytest>=8

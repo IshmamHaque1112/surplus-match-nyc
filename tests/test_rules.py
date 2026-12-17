@@ -118,3 +118,11 @@ def test_runs_without_city_list(monkeypatch, tmp_path):
     monkeypatch.setattr(data, "DATA", tmp_path)
     w = load_world()
     assert w.cfc == [] and w.sites and any("city pantry list" in n for n in w.notes)
+
+
+def test_log_works_where_the_app_folder_is_read_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(rules.tempfile, "gettempdir", lambda: str(tmp_path))
+    blocked = tmp_path / "file"
+    blocked.write_text("x")
+    rules.write_log({"site": "A"}, blocked / "sub" / "log.json")
+    assert "A" in (tmp_path / "match_log.json").read_text()

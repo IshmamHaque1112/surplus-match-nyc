@@ -95,6 +95,7 @@ Pantry replies, refrigeration, capacity and donation cutoff times. **No real pan
 ## Tests
 
 ```
+pip install -r requirements-dev.txt
 python -m pytest
 ```
 
